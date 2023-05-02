@@ -17,12 +17,8 @@ class UserTableSeeder extends Seeder
      */
     public function run()
     {
-        /*DB::table('users')->insert([
-            'name'=>'admin',
-            'email'=>'admin@marketplace.com',
-            'email_verified_at'=>now(),
-            'password'=>Hash::make('admin')
-        ]);*/
-        factory(\App\Models\User::class,40)->create();
+        \App\Models\User::factory()->count(40)->create()->each(function($user){
+            $user->store()->save(\App\Models\Store::factory()->make());
+        });
     }
 }
